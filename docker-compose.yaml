@@ -1,0 +1,18 @@
+services:
+  app:
+    build: .
+    env_file:
+      - .env
+    restart: unless-stopped
+    depends_on:
+      - appium
+
+  appium:
+    image: appium/appium:v3.4.2-p0
+    container_name: appium
+    restart: unless-stopped
+    network_mode: host
+    privileged: true
+    volumes:
+      - ./appium-data:/root/.appium
+      - ./.android:/root/.android

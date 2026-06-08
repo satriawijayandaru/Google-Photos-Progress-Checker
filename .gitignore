@@ -1,0 +1,6 @@
+appium-data/
+.env
+.android/
+main.py-bak
+screenshots/
+venv/
